@@ -1,3 +1,4 @@
+// Author: Member A (Soham Mangesh Kale)
 /*
 Implements the separate-chaining hash table for facility IDs.
 Rejected duplicate IDs never change the collision count.

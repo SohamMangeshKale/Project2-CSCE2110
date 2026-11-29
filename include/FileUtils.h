@@ -1,4 +1,9 @@
 /*
+ * File:    FileUtils.h
+ * Purpose: String helpers, input prompt helper and the four file loaders.
+ * Author:  Member A (Soham Mangesh Kale)
+ */
+/*
 This is correct, No  Review needed
 String helpers
 */
@@ -28,6 +33,9 @@ std::string trim(const std::string& text);
 std::string toUpperCase(const std::string& text);            
 bool equalsIgnoreCase(const std::string& a, const std::string& b);
 std::vector<std::string> splitFields(const std::string& line, char delimiter);  // fields are trimmed
+
+// Show a prompt, read one whole line (spaces allowed), trim it. Returns false at end of input.
+bool promptLine(const std::string& message, std::string& answer);
 
 // file loaders (each prints warnings and one summary line)
 

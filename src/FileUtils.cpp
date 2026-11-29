@@ -1,4 +1,9 @@
 /*
+ * File:    FileUtils.cpp
+ * Purpose: Implements string helpers and the buildings/connections/facilities/departments loaders with validation.
+ * Author:  Member A (Soham Mangesh Kale)
+ */
+/*
 Double Check this please
 */
 
@@ -59,6 +64,16 @@ std::vector<std::string> splitFields(const std::string& line, char delimiter) {
     }
     fields.push_back(trim(current));
     return fields;
+}
+
+// Show a prompt and read one trimmed line; used by the menu handlers. Returns false at end of input.
+bool promptLine(const std::string& message, std::string& answer) {
+    std::cout << message;
+    if (!std::getline(std::cin, answer)) {
+        return false;
+    }
+    answer = trim(answer);
+    return true;
 }
 
 //Private wale hai

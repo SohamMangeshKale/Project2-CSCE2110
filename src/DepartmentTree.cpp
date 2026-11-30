@@ -1,6 +1,12 @@
+/*
+ * File:    DepartmentTree.cpp
+ * Purpose: Implements the department tree: add/search, preorder, postorder, level-order, statistics.
+ * Author:  Member B (Anshika Alok Pandey)
+ */
 #include "DepartmentTree.h"
 #include "FileUtils.h"
 #include <iostream>
+#include <queue>
 
 
 DepartmentTree::DepartmentTree() : root(nullptr) {}
@@ -128,4 +134,100 @@ void DepartmentTree::printPreorder() const {
     }
     
     std::cout << "\n";
+}
+
+
+// ---------------------------------------------------------------------------
+// Final additions (Member B)
+// ---------------------------------------------------------------------------
+
+// Print "label: a -> b -> c" (shared by all three traversals).
+void DepartmentTree::printSequence(const std::string& label, const std::vector<std::string>& sequence) const {
+    std::cout << label << ": ";
+
+    for (size_t i = 0; i < sequence.size(); i++) {
+        if (i > 0) std::cout << " -> ";
+        std::cout << sequence[i];
+    }
+
+    std::cout << "\n";
+}
+
+// Postorder traversal: visit every child (left to right) first, then the node itself.
+void DepartmentTree::collectPostorder(const DepartmentNode* node, std::vector<std::string>& result) const {
+    for (size_t i = 0; i < node->children.size(); i++) {
+        collectPostorder(node->children[i], result);
+    }
+
+    result.push_back(node->name);
+}
+
+void DepartmentTree::printPostorder() const {
+
+    if (root == nullptr) {
+        std::cout << "The department tree is empty.\n";
+        return;
+    }
+
+    std::vector<std::string> sequence;
+    collectPostorder(root, sequence);
+    printSequence("Postorder traversal", sequence);
+}
+
+// Level-order traversal driven by a queue (not recursion): root first, then each level left to right.
+void DepartmentTree::printLevelOrder() const {
+
+    if (root == nullptr) {
+        std::cout << "The department tree is empty.\n";
+        return;
+    }
+
+    std::vector<std::string> sequence;
+    std::queue<const DepartmentNode*> waiting;
+    waiting.push(root);
+
+    while (!waiting.empty()) {
+        const DepartmentNode* current = waiting.front();
+        waiting.pop();
+        sequence.push_back(current->name);
+
+        for (size_t i = 0; i < current->children.size(); i++) {
+            waiting.push(current->children[i]);
+        }
+    }
+
+    printSequence("Level-order traversal", sequence);
+}
+
+// Height of a node = 0 for a leaf, otherwise 1 + the tallest child.
+int DepartmentTree::heightFrom(const DepartmentNode* node) const {
+    int tallest = 0;
+
+    for (size_t i = 0; i < node->children.size(); i++) {
+        int childHeight = 1 + heightFrom(node->children[i]);
+        if (childHeight > tallest) tallest = childHeight;
+    }
+
+    return tallest;
+}
+
+// Statistics are calculated from the current tree (including departments added from the menu).
+void DepartmentTree::printStatistics() const {
+
+    if (root == nullptr) {
+        std::cout << "No departments are loaded.\n";
+        std::cout << "Total departments: 0\n";
+        std::cout << "Leaf departments: 0\n";
+        std::cout << "Tree height: N/A\n";
+        return;
+    }
+
+    int leaves = 0;
+    for (size_t i = 0; i < allNodes.size(); i++) {
+        if (allNodes[i]->children.empty()) leaves++;
+    }
+
+    std::cout << "Total departments: " << allNodes.size() << "\n";
+    std::cout << "Leaf departments: " << leaves << "\n";
+    std::cout << "Tree height: " << heightFrom(root) << "\n";
 }

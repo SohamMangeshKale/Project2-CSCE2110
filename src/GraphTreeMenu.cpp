@@ -1,9 +1,15 @@
+/*
+ * File:    GraphTreeMenu.cpp
+ * Purpose: Menu handlers that prompt the user, then call CampusGraph / DepartmentTree.
+ * Author:  Member B (Anshika Alok Pandey)
+ */
 #include "GraphTreeMenu.h"
 #include "CampusGraph.h"
 #include "DepartmentTree.h"
 #include "FileUtils.h"
 #include <iostream>
 #include <string>
+#include <vector>
 
 // Option 5: BFS from a user-entered building.
 void findReachableBuildings(const CampusGraph& graph) {
@@ -73,3 +79,46 @@ void searchDepartment(const DepartmentTree& tree) {
 }
 
 //This seems correct, dont change as of now
+
+// Final menu option 8: shortest path (fewest connections) between two buildings.
+void findShortestPath(const CampusGraph& graph) {
+    std::string start;
+    std::string destination;
+
+    if (!promptLine("Enter starting building: ", start)) return;
+    if (start.empty()) {
+        std::cout << "Error: building name cannot be blank.\n";
+        return;
+    }
+
+    if (!promptLine("Enter destination building: ", destination)) return;
+    if (destination.empty()) {
+        std::cout << "Error: building name cannot be blank.\n";
+        return;
+    }
+
+    // Identify every unknown building (both can be unknown at once).
+    bool unknown = false;
+    if (graph.findBuilding(start) == -1) {
+        std::cout << "Error: unknown starting building '" << start << "'.\n";
+        unknown = true;
+    }
+    if (graph.findBuilding(destination) == -1) {
+        std::cout << "Error: unknown destination building '" << destination << "'.\n";
+        unknown = true;
+    }
+    if (unknown) return;
+
+    std::vector<int> path;
+    PathResult outcome = graph.shortestPath(start, destination, path);
+
+    if (outcome == PATH_NONE) {
+        std::cout << "No path exists between '" << graph.getBuildingName(graph.findBuilding(start))
+                  << "' and '" << graph.getBuildingName(graph.findBuilding(destination)) << "'.\n";
+        return;
+    }
+
+    std::cout << "Shortest path from " << graph.getBuildingName(graph.findBuilding(start)) << " to "
+              << graph.getBuildingName(graph.findBuilding(destination)) << ":\n";
+    graph.printPath(path);
+}

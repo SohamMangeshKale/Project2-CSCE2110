@@ -1,3 +1,8 @@
+/*
+ * File:    CampusGraph.h
+ * Purpose: Declares the undirected campus graph (adjacency list), BFS reachability, shortest path and connectivity report.
+ * Author:  Member B (Anshika Alok Pandey)
+ */
 
 #ifndef CAMPUSGRAPH_H
 #define CAMPUSGRAPH_H
@@ -13,6 +18,14 @@ enum ConnectionResult {
     CONNECTION_UNKNOWN_B,   // second building not in the graph
     CONNECTION_SELF,        // building connected itself
     CONNECTION_DUPLICATE    // already connected
+};
+
+// Outcome of a shortest-path request (Final).
+enum PathResult {
+    PATH_FOUND,
+    PATH_UNKNOWN_START,        // start building not in the graph
+    PATH_UNKNOWN_DESTINATION,  // destination building not in the graph
+    PATH_NONE                  // both exist but no route connects them
 };
 
 
@@ -49,6 +62,18 @@ public:
 
     // Run BFS and print result. Returns false for an unknown start building
     bool printReachable(const std::string& startName) const;
+
+    // ---- Final additions (Member B) ----
+
+    // BFS with parent tracking. On PATH_FOUND, 'path' holds building indexes from start to destination.
+    PathResult shortestPath(const std::string& startName, const std::string& destName,
+                            std::vector<int>& path) const;
+
+    // Print a path one building per line, then the number of connections.
+    void printPath(const std::vector<int>& path) const;
+
+    // Total buildings/connections, highest-degree buildings, isolated buildings, component count.
+    void printConnectivityReport() const;
 
 private:
     std::vector<std::string> names;              // buildings in insertion order

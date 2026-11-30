@@ -1,3 +1,8 @@
+/*
+ * File:    DepartmentTree.h
+ * Purpose: Declares the general department tree (any number of children per node) and its traversals.
+ * Author:  Member B (Anshika Alok Pandey)
+ */
 #ifndef DEPARTMENTTREE_H
 #define DEPARTMENTTREE_H
 #include <string>
@@ -40,10 +45,24 @@ public:
     // Display the preorder sequence on one line, without indentation.
     void printPreorder() const;
 
+    // ---- Final additions (Member B) ----
+
+    // Postorder: children first (insertion order), then the node.
+    void printPostorder() const;
+
+    // Level-order (breadth-first) using a queue; siblings in insertion order.
+    void printLevelOrder() const;
+
+    // Total departments, leaf count and tree height (N/A when empty).
+    void printStatistics() const;
+
 private:
     DepartmentNode* findNode(const std::string& name) const;
     void printHierarchyFrom(const DepartmentNode* node, int depth) const;
     void collectPreorder(const DepartmentNode* node, std::vector<std::string>& result) const;
+    void collectPostorder(const DepartmentNode* node, std::vector<std::string>& result) const;
+    int heightFrom(const DepartmentNode* node) const;   // edges on the longest path down from node
+    void printSequence(const std::string& label, const std::vector<std::string>& sequence) const;
 
     DepartmentNode* root;
     std::vector<DepartmentNode*> allNodes;   // every node, in insertion order (used for lookup and cleanup)
